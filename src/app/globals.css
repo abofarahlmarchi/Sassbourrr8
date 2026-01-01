@@ -1,0 +1,323 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 8%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 265 89% 78%;
+    --accent-foreground: 222 47% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
+    --chart-1: 217 91% 60%;
+    --chart-2: 265 89% 78%;
+    --chart-3: 142 76% 36%;
+    --chart-4: 47 96% 53%;
+    --chart-5: 0 84% 60%;
+
+    /* Custom BlueCedar colors */
+    --cedar-primary: 217 91% 60%;
+    --cedar-accent: 265 89% 78%;
+    --cedar-success: 142 76% 36%;
+    --cedar-warning: 47 96% 53%;
+    --cedar-danger: 0 84% 60%;
+    --cedar-surface-1: 222 47% 8%;
+    --cedar-surface-2: 222 47% 11%;
+    --cedar-surface-3: 222 47% 14%;
+    --cedar-gradient-start: 222 47% 8%;
+    --cedar-gradient-end: 230 40% 12%;
+  }
+
+  .dark {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 8%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 265 89% 78%;
+    --accent-foreground: 222 47% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 217 91% 60%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* RTL Support */
+  [dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+  }
+
+  [dir="ltr"] {
+    direction: ltr;
+    text-align: left;
+  }
+
+  /* Financial number styling - always LTR */
+  .financial-number {
+    direction: ltr;
+    unicode-bidi: embed;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--cedar-surface-1));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground));
+  }
+}
+
+@layer components {
+  /* Glass morphism card */
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-xl;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+  }
+
+  .gradient-surface {
+    background: linear-gradient(180deg, hsl(222, 47%, 11%) 0%, hsl(230, 40%, 8%) 100%);
+  }
+
+  /* KPI Card styles */
+  .kpi-card {
+    @apply relative overflow-hidden rounded-xl bg-gradient-to-br from-card to-secondary/30 border border-border/50 p-6;
+  }
+
+  .kpi-card::before {
+    content: '';
+    @apply absolute top-0 right-0 w-32 h-32 opacity-10;
+    background: radial-gradient(circle, hsl(var(--primary)) 0%, transparent 70%);
+  }
+
+  /* Stock ticker animation */
+  @keyframes ticker {
+    0% {
+      transform: translateX(100%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+
+  .ticker-animation {
+    animation: ticker 30s linear infinite;
+  }
+
+  /* Pulse animation for live data */
+  @keyframes pulse-dot {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 2s ease-in-out infinite;
+  }
+
+  /* Chart container */
+  .chart-container {
+    @apply relative bg-card/50 rounded-xl border border-border/30 p-4;
+  }
+
+  /* Data table styles */
+  .data-table {
+    @apply w-full;
+  }
+
+  .data-table th {
+    @apply text-xs font-medium text-muted-foreground uppercase tracking-wider py-3 px-4 text-left;
+  }
+
+  .data-table td {
+    @apply py-3 px-4 text-sm;
+  }
+
+  .data-table tbody tr {
+    @apply border-b border-border/30 hover:bg-secondary/30 transition-colors;
+  }
+
+  /* Positive/Negative indicators */
+  .positive {
+    @apply text-emerald-400;
+  }
+
+  .negative {
+    @apply text-red-400;
+  }
+
+  .neutral {
+    @apply text-muted-foreground;
+  }
+
+  /* Sidebar styles */
+  .sidebar {
+    @apply fixed left-0 top-0 h-full w-64 bg-card/95 backdrop-blur-xl border-r border-border/50 z-40;
+  }
+
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 text-muted-foreground hover:text-foreground hover:bg-secondary/50 rounded-lg transition-all cursor-pointer;
+  }
+
+  .sidebar-item.active {
+    @apply text-primary bg-primary/10 border-l-2 border-primary;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply text-muted-foreground hover:text-foreground transition-colors;
+  }
+
+  .nav-link.active {
+    @apply text-foreground font-medium;
+  }
+
+  /* Button variants */
+  .btn-gradient {
+    @apply bg-gradient-to-r from-primary to-accent text-primary-foreground font-medium px-6 py-2.5 rounded-lg hover:opacity-90 transition-opacity;
+  }
+
+  /* Input focus styles */
+  .input-focus {
+    @apply focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all;
+  }
+
+  /* Badge styles for market status */
+  .badge-open {
+    @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+  }
+
+  .badge-closed {
+    @apply bg-red-500/20 text-red-400 border border-red-500/30;
+  }
+
+  /* Hero section gradient */
+  .hero-gradient {
+    background: radial-gradient(ellipse at top, hsl(217, 91%, 60%, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, hsl(265, 89%, 78%, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, hsl(222, 47%, 8%) 0%, hsl(230, 40%, 6%) 100%);
+  }
+
+  /* Grid pattern overlay */
+  .grid-pattern {
+    background-image:
+      linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.03;
+  }
+
+  /* Feature card hover effect */
+  .feature-card {
+    @apply relative overflow-hidden bg-card/60 border border-border/40 rounded-2xl p-6 transition-all duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-primary/5;
+  }
+
+  .feature-card::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(135deg, hsl(var(--primary) / 0.05) 0%, transparent 50%);
+  }
+
+  .feature-card:hover::after {
+    @apply opacity-100;
+  }
+
+  /* Pricing card */
+  .pricing-card {
+    @apply relative bg-card border border-border/50 rounded-2xl p-8 transition-all duration-300;
+  }
+
+  .pricing-card.featured {
+    @apply border-primary/50 shadow-xl shadow-primary/10;
+  }
+
+  .pricing-card.featured::before {
+    content: '';
+    @apply absolute -top-px left-8 right-8 h-px bg-gradient-to-r from-transparent via-primary to-transparent;
+  }
+}
+
+/* Arabic font support */
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 400;
+  src: url('https://fonts.gstatic.com/s/ibmplexsansarabic/v12/Qw3CZRtWPQCuHme67tEYUIx3Kh0PHR9N6Ys43PWrfQ.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 500;
+  src: url('https://fonts.gstatic.com/s/ibmplexsansarabic/v12/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YNy-dGgdg.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 600;
+  src: url('https://fonts.gstatic.com/s/ibmplexsansarabic/v12/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YNe-tGgdg.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic';
+  font-style: normal;
+  font-weight: 700;
+  src: url('https://fonts.gstatic.com/s/ibmplexsansarabic/v12/Qw3NZRtWPQCuHme67tEYUIx3Kh0PHR9N6YM6-dGgdg.woff2') format('woff2');
+}
+
+[dir="rtl"] body {
+  font-family: 'IBM Plex Sans Arabic', 'Inter', sans-serif;
+}
